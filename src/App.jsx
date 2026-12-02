@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -10,6 +9,7 @@ import Contact from "./components/Contact";
 import ProjectPage from "./pages/ProjectPage";
 import SkillDock from "./components/SkillDock";
 import SkillPage from "./pages/SkillPage";
+import VenexPrototypes from "./components/VenexPrototypes";
 
 // Home layout
 function Home() {
@@ -41,8 +41,21 @@ function App() {
       >
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/work/:slug" element={<ProjectPage />} />
-          <Route path="/skills/:slug" element={<SkillPage />} />
+
+          <Route
+            path="/work/venex/prototypes"
+            element={<VenexPrototypes />}
+          />
+
+          <Route
+            path="/work/:slug"
+            element={<ProjectPage />}
+          />
+
+          <Route
+            path="/skills/:slug"
+            element={<SkillPage />}
+          />
         </Routes>
       </div>
 

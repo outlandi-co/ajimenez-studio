@@ -1,0 +1,158 @@
+.venex-prototypes {
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 140px 8% 100px;
+  color: #ffffff;
+}
+
+.venex-back {
+  display: inline-block;
+  color: #69dfe9;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  margin-bottom: 60px;
+  transition: opacity 0.3s ease;
+}
+
+.venex-back:hover {
+  opacity: 0.6;
+}
+
+.venex-header {
+  margin-bottom: 60px;
+}
+
+.venex-eyebrow {
+  color: #69dfe9;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.venex-header h1 {
+  font-size: clamp(64px, 10vw, 140px);
+  line-height: 1;
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.venex-header h2 {
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.venex-header p {
+  max-width: 680px;
+  color: #b5b5b5;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.venex-prototype-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.venex-prototype-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  min-height: 280px;
+  background: rgba(17, 20, 27, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  transition: transform 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.venex-prototype-card:hover {
+  transform: translateY(-8px);
+  border-color: #69dfe9;
+}
+
+.venex-prototype-number {
+  color: #69dfe9;
+  font-size: 36px;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.venex-prototype-card h3 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.venex-prototype-card p {
+  color: #b5b5b5;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.venex-prototype-link {
+  margin-top: auto;
+  color: #69dfe9;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.venex-prototype-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .venex-prototype-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .venex-prototypes {
+    padding: 110px 24px 60px;
+  }
+
+  .venex-prototype-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .venex-prototype-card {
+    padding: 24px;
+    min-height: 240px;
+  }
+
+  .venex-back {
+    margin-bottom: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venex-prototype-card {
+    transition: none;
+  }
+
+  .venex-prototype-card:hover {
+    transform: none;
+  }
+}
+
+.venex-prototype-number {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.venex-prototype-card h3 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  margin-bottom: 8px;
+}
+
+.venex-prototype-role {
+  color: #69dfe9;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}

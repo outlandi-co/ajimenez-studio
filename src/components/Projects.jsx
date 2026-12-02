@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 
 import { useState, useEffect, useRef } from "react"
 import gsap from "gsap"
@@ -16,22 +17,23 @@ const projects = [
     slug: "venex",
     title: "VENEX",
     desc: "An event management experience connecting customers, vendors, and event coordinators through user-centered design.",
-    category: "UX/UI Design · Mobile Application",
+    category: "UX/UI Design / Mobile Application",
 
     imageName: "venex",
 
-    link: "https://client-venex.vercel.app",
+    link: null,
+    prototypeLink: "/work/venex/prototypes",
 
     slideLink:
       "https://docs.google.com/presentation/d/e/2PACX-1vTuYh51QJgHive3_RbQOD6EDHQWB3KAt8_K3xH6FwnnSKU01RmtAmYrk74KS4y6fWk90Tclk4qOewxO/pub?start=false&loop=false&delayms=3000",
 
-    status: "LIVE"
+    status: "PROTOTYPE"
   },
   {
     slug: "The_Garden_Creamery",
     title: "The Garden Creamery",
     desc: "A responsive website designed to help customers discover ice cream flavors, explore the brand, and find shop locations.",
-    category: "Responsive Web Design · Front-End Development",
+    category: "Responsive Web Design / Front-End Development",
 
     imageName: "gardenCreamery",
 
@@ -46,7 +48,7 @@ const projects = [
     slug: "yosemite-go",
     title: "Yosemite Go",
     desc: "A mobile experience designed to help Yosemite visitors explore destinations, discover activities, and plan their adventures.",
-    category: "UX/UI Design · Mobile Experience",
+    category: "UX/UI Design / Mobile Experience",
 
     imageName: "yosemiteGo",
 
@@ -64,12 +66,7 @@ const projects = [
 // Supports PNG, JPG, JPEG and WEBP
 // ==========================================
 
-const imageExtensions = [
-  "png",
-  "jpg",
-  "jpeg",
-  "webp"
-]
+const imageExtensions = ["jpg", "png", "jpeg", "webp"]
 
 function ProjectImage({ imageName, title }) {
   const [imageIndex, setImageIndex] = useState(0)
@@ -164,7 +161,7 @@ export default function Projects() {
 cards.forEach((card, index) => {
   const isDesktop = window.innerWidth >= 1200
 
-  // ORIGINAL ANIMATION — TABLET AND MOBILE
+  // ORIGINAL ANIMATION - TABLET AND MOBILE
   const originalDirection = index % 2 === 0 ? 1 : -1
 
   const originalRotation = originalDirection * -70
@@ -174,7 +171,7 @@ cards.forEach((card, index) => {
       ? "right center"
       : "left center"
 
-  // NEW ANIMATION — DESKTOP ONLY
+  // NEW ANIMATION - DESKTOP ONLY
   const desktopRotation =
     index === 0 ? 65 :
     index === 2 ? -65 :
@@ -416,8 +413,22 @@ cards.forEach((card, index) => {
                         textDecoration: "none"
                       }}
                     >
-                      View Case Study ↗
+                      View Case Study
                     </a>
+
+                    {p.prototypeLink && (
+                      <Link
+                        to={p.prototypeLink}
+                        style={{
+                          color: "#fff",
+                          fontSize: "13px",
+                          fontWeight: 600,
+                          textDecoration: "none"
+                        }}
+                      >
+                        View Prototypes
+                      </Link>
+                    )}
 
                     {p.link && (
                       <a
@@ -431,7 +442,7 @@ cards.forEach((card, index) => {
                           textUnderlineOffset: "4px"
                         }}
                       >
-                        View Live App ↗
+                        View Live Website
                       </a>
                     )}
                   </div>
