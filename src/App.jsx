@@ -9,7 +9,13 @@ import Contact from "./components/Contact";
 import ProjectPage from "./pages/ProjectPage";
 import SkillDock from "./components/SkillDock";
 import SkillPage from "./pages/SkillPage";
+
+// Project prototype pages
 import VenexPrototypes from "./components/VenexPrototypes";
+import YosemiteGoPrototypes from "./components/YosemiteGoPrototypes";
+
+// Enable after creating the component
+// import GardenCreameryPrototypes from "./components/GardenCreameryPrototypes";
 
 // Home layout
 function Home() {
@@ -29,12 +35,12 @@ function App() {
       {/* Background animation */}
       <ScrollArtwork />
 
-      {/* Main navigation stays above content */}
+      {/* Main navigation */}
       <div style={{ position: "relative", zIndex: 10002 }}>
         <Navbar />
       </div>
 
-      {/* Content reserves space for the left dock */}
+      {/* Main portfolio content */}
       <div
         className="portfolio-content"
         style={{ position: "relative", zIndex: 2 }}
@@ -42,16 +48,33 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
 
+          {/* VENEX Prototypes */}
           <Route
             path="/work/venex/prototypes"
             element={<VenexPrototypes />}
           />
 
+          {/* Yosemite Go Prototypes */}
+          <Route
+            path="/work/yosemite-go/prototypes"
+            element={<YosemiteGoPrototypes />}
+          />
+
+          {/* Garden Creamery Prototypes */}
+          {/*
+          <Route
+            path="/work/garden-creamery/prototypes"
+            element={<GardenCreameryPrototypes />}
+          />
+          */}
+
+          {/* Project Pages */}
           <Route
             path="/work/:slug"
             element={<ProjectPage />}
           />
 
+          {/* Skill Pages */}
           <Route
             path="/skills/:slug"
             element={<SkillPage />}

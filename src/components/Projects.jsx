@@ -16,7 +16,7 @@ const projects = [
   {
     slug: "venex",
     title: "VENEX",
-    desc: "An event management experience connecting customers, vendors, and event coordinators through user-centered design.",
+    desc: "A centralized platform connecting customers, vendors, and event coordinators through streamlined vendor discovery, event opportunities, and event management.",
     category: "UX/UI Design / Mobile Application",
 
     imageName: "venex",
@@ -25,40 +25,42 @@ const projects = [
     prototypeLink: "/work/venex/prototypes",
 
     slideLink:
-      "https://docs.google.com/presentation/d/e/2PACX-1vTuYh51QJgHive3_RbQOD6EDHQWB3KAt8_K3xH6FwnnSKU01RmtAmYrk74KS4y6fWk90Tclk4qOewxO/pub?start=false&loop=false&delayms=3000",
+      "https://docs.google.com/presentation/d/1k6s8PDOJfD_nZpD5sGziPs8gY2tEZ-fWfIF_forqZSY/present",
 
     status: "PROTOTYPE"
   },
-  {
-    slug: "The_Garden_Creamery",
-    title: "The Garden Creamery",
-    desc: "A responsive website designed to help customers discover ice cream flavors, explore the brand, and find shop locations.",
-    category: "Responsive Web Design / Front-End Development",
 
-    imageName: "gardenCreamery",
+    {
+  slug: "The_Garden_Creamery",
+  title: "The Garden Creamery",
+  desc: "A responsive website designed to help customers discover ice cream flavors, explore the brand, and find shop locations through a cohesive digital experience.",
+  category: "Responsive Web Design / Front-End Development",
 
-    link: null,
+  imageName: "gardenCreamery",
 
-    slideLink:
-      "https://docs.google.com/presentation/d/e/2PACX-1vRvJHeWErW2j_U1oRzjI9N-7ozlJ6uJC2u09-eFQo_XAPDGzt2l94pbgcMk4nGkDgZnu1DL7FHIduSq/pub?start=false&loop=false&delayms=3000",
+  link: "https://gardencreamery.netlify.app/",
 
-    status: "CASE STUDY"
-  },
-  {
-    slug: "yosemite-go",
-    title: "Yosemite Go",
-    desc: "A mobile experience designed to help Yosemite visitors explore destinations, discover activities, and plan their adventures.",
-    category: "UX/UI Design / Mobile Experience",
+  slideLink:
+    "https://docs.google.com/presentation/d/1iuJmRDpWVMmfG4l3_cJM7dMDyE7fRzPjsP0UIVax8Nk/present",
 
-    imageName: "yosemiteGo",
+  status: "LIVE"
+},
+    {
+  slug: "yosemite-go",
+  title: "Yosemite Go",
+  desc: "A gamified mobile app that helps Yosemite visitors discover trails, complete nature-based challenges, and explore with greater confidence.",
+  category: "UX/UI Design / Gamified Mobile Experience",
 
-    link: null,
+  imageName: "yosemiteGo",
 
-    slideLink:
-      "https://docs.google.com/presentation/d/e/2PACX-1vSAJ81HAUBxTJEotCb3y0M4HpEQwu4Ni5tQW5pp9um7Y-XfD5BvDSJsU2UMH8rrBvskFWXIcFPbukOn/pub?start=false&loop=false&delayms=3000",
+  link: null,
+  prototypeLink: "/work/yosemite-go/prototypes",
 
-    status: "CASE STUDY"
-  }
+  slideLink:
+    "https://docs.google.com/presentation/d/1wyn1bzCtrYZi4taNN2cb5dv7y4_7CmrotKsja2dvSA0/present",
+
+  status: "PROTOTYPE"
+}
 ]
 
 // ==========================================

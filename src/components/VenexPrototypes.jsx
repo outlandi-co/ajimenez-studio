@@ -4,26 +4,26 @@ import "../styles/VenexPrototypes.css"
 const prototypes = [
   {
     id: "01",
-    title: "Sofia Martinez",
-    role: "Customer",
+    title: "Customer",
+    role: "Elementary School Teacher",
     description:
-      "Discover, filter, review, and contact a vendor.",
+      "Discover vendors, filter search results, review vendor details, and successfully send a message to the right vendor for an upcoming event.",
     url: "https://www.figma.com/proto/qbL5NnBJSWcXzFgDKmLmng/VENEX?node-id=1-2&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2&show-proto-sidebar=1"
   },
   {
     id: "02",
-    title: "Naomi Brooks",
-    role: "Vendor",
+    title: "Vendor",
+    role: "Professional Photographer",
     description:
-      "Discover event opportunities, review requirements, and submit an application.",
+      "Discover event opportunities, filter results, review opportunity details, and successfully submit an application that matches the vendor's services.",
     url: "https://www.figma.com/proto/qbL5NnBJSWcXzFgDKmLmng/VENEX?node-id=29-469&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=29%3A469&show-proto-sidebar=1"
   },
   {
     id: "03",
-    title: "Daniel Carter",
-    role: "Event Coordinator",
+    title: "Event Coordinator",
+    role: "Marketing Coordinator",
     description:
-      "Review vendor information, manage event requirements, and confirm a vendor.",
+      "Access the event dashboard, review vendors needing attention, evaluate vendor details, and approve a vendor for an upcoming event.",
     url: "https://www.figma.com/proto/qbL5NnBJSWcXzFgDKmLmng/VENEX?node-id=37-947&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=37%3A947&show-proto-sidebar=1"
   }
 ]
@@ -33,7 +33,7 @@ export default function VenexPrototypes() {
     <main className="venex-prototypes">
 
       <Link to="/#projects" className="venex-back">
-        ← BACK TO SELECTED WORK
+        BACK TO SELECTED WORK
       </Link>
 
       <header className="venex-header">
@@ -44,12 +44,14 @@ export default function VenexPrototypes() {
 
         <h1>VENEX</h1>
 
-        <h2>Interactive Prototypes</h2>
+        <h2>Connecting Events, Vendors & People</h2>
 
         <p>
-          Explore three distinct user experiences through
-          interactive Figma prototypes that demonstrate
-          user-centered design and task-based navigation.
+          A centralized platform for discovering,
+          connecting, and coordinating event services.
+          Explore three interactive Figma prototypes
+          designed around the needs of customers,
+          vendors, and event coordinators.
         </p>
 
       </header>
@@ -63,16 +65,16 @@ export default function VenexPrototypes() {
           >
 
             <span className="venex-prototype-number">
-  {prototype.id} / USER TASK FLOW
-</span>
+              {prototype.id} / USER TASK FLOW
+            </span>
 
-<h3>{prototype.title}</h3>
+            <h3>{prototype.title}</h3>
 
-<h4 className="venex-prototype-role">
-  {prototype.role}
-</h4>
+            <h4 className="venex-prototype-role">
+              {prototype.role}
+            </h4>
 
-<p>{prototype.description}</p>
+            <p>{prototype.description}</p>
 
             <a
               href={prototype.url}
@@ -80,7 +82,7 @@ export default function VenexPrototypes() {
               rel="noopener noreferrer"
               className="venex-prototype-link"
             >
-              Launch Figma Prototype ↗
+              Launch Figma Prototype
             </a>
 
           </article>
