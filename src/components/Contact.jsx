@@ -129,7 +129,7 @@ export default function Contact() {
 
     try {
       const res = await fetch(
-        "https://ajimenez-backend.onrender.com/api/contact",
+        "/api/contact",
         {
           method: "POST",
           headers: {
