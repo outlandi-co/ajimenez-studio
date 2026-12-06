@@ -156,3 +156,199 @@
   font-weight: 500;
   margin-bottom: 20px;
 }
+
+/* ==========================================
+   VENEX TASK FLOW VIDEOS
+========================================== */
+
+.venex-video-container {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+  overflow: hidden;
+}
+
+.venex-task-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 520px;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid rgba(121, 219, 230, 0.2);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   WATCH TASK FLOW BUTTON
+========================================== */
+
+.venex-watch-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  margin-top: auto;
+  padding: 12px 0;
+
+  background: transparent;
+  border: none;
+
+  color: #79dbe6;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.venex-watch-button:hover {
+  color: #ffffff;
+}
+
+.venex-watch-button:focus-visible {
+  outline: 2px solid #79dbe6;
+  outline-offset: 5px;
+}
+
+
+/* ==========================================
+   CINEMATIC VIDEO MODAL
+========================================== */
+
+.venex-video-modal {
+  width: min(1200px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+
+  padding: 0;
+  margin: auto;
+
+  background: #090909;
+  color: #ffffff;
+
+  border: 1px solid rgba(121, 219, 230, 0.25);
+  border-radius: 16px;
+
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.venex-video-modal::backdrop {
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.venex-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.venex-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.venex-modal-eyebrow {
+  color: #79dbe6;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.venex-modal-header h2 {
+  margin: 8px 0 0;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.venex-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background: #171717;
+  color: #ffffff;
+
+  border: 1px solid #333333;
+  border-radius: 50%;
+
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.venex-modal-close:hover {
+  background: #79dbe6;
+  color: #000000;
+}
+
+.venex-modal-close:focus-visible {
+  outline: 2px solid #79dbe6;
+  outline-offset: 4px;
+}
+
+
+/* ==========================================
+   LARGE VIDEO PLAYER
+========================================== */
+
+.venex-modal-video {
+  display: block;
+
+  width: 100%;
+  height: 80vh;
+  height: 80dvh;
+
+  object-fit: contain;
+
+  background: #000000;
+  border-radius: 10px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .venex-video-modal {
+    width: 98vw;
+    max-width: 98vw;
+    border-radius: 12px;
+  }
+
+  .venex-modal-content {
+    padding: 12px;
+  }
+
+  .venex-modal-header h2 {
+    font-size: 20px;
+  }
+
+  .venex-modal-video {
+    height: 75vh;
+    height: 75dvh;
+  }
+
+  .venex-modal-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+}

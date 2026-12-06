@@ -1,4 +1,5 @@
-﻿import { Link } from "react-router-dom"
+﻿import { useState, useEffect, useRef } from "react"
+import { Link } from "react-router-dom"
 import "../styles/VenexPrototypes.css"
 
 const prototypes = [
@@ -8,7 +9,7 @@ const prototypes = [
     role: "Elementary School Teacher",
     description:
       "Discover vendors, filter search results, review vendor details, and successfully send a message to the right vendor for an upcoming event.",
-    url: "https://www.figma.com/proto/qbL5NnBJSWcXzFgDKmLmng/VENEX?node-id=1-2&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2&show-proto-sidebar=1"
+    video: "/videos/venex/Sofia_Martinez_Task_Flow.mp4"
   },
   {
     id: "02",
@@ -16,7 +17,7 @@ const prototypes = [
     role: "Professional Photographer",
     description:
       "Discover event opportunities, filter results, review opportunity details, and successfully submit an application that matches the vendor's services.",
-    url: "https://www.figma.com/proto/qbL5NnBJSWcXzFgDKmLmng/VENEX?node-id=29-469&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=29%3A469&show-proto-sidebar=1"
+    video: "/videos/venex/Naomi_Brooks_Task_Flow.mp4"
   },
   {
     id: "03",
@@ -24,11 +25,44 @@ const prototypes = [
     role: "Marketing Coordinator",
     description:
       "Access the event dashboard, review vendors needing attention, evaluate vendor details, and approve a vendor for an upcoming event.",
-    url: "https://www.figma.com/proto/qbL5NnBJSWcXzFgDKmLmng/VENEX?node-id=37-947&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=37%3A947&show-proto-sidebar=1"
+    video: "/videos/venex/Daniel_Carter_Task_Flow.mp4"
   }
 ]
 
 export default function VenexPrototypes() {
+
+  const [activePrototype, setActivePrototype] = useState(null)
+  const dialogRef = useRef(null)
+  const videoRef = useRef(null)
+
+useEffect(() => {
+  const dialog = dialogRef.current
+
+  if (!activePrototype || !dialog) return
+
+  dialog.showModal()
+
+  const previousOverflow = document.body.style.overflow
+  document.body.style.overflow = "hidden"
+
+  // Wait 250 milliseconds before playing
+  const playbackTimer = setTimeout(() => {
+    videoRef.current?.play().catch(() => {
+      // Manual playback remains available
+    })
+  }, 250)
+
+  return () => {
+    clearTimeout(playbackTimer)
+    videoRef.current?.pause()
+    dialog.close()
+    document.body.style.overflow = previousOverflow
+  }
+}, [activePrototype])
+  const closeVideo = () => {
+    setActivePrototype(null)
+  }
+
   return (
     <main className="venex-prototypes">
 
@@ -49,7 +83,7 @@ export default function VenexPrototypes() {
         <p>
           A centralized platform for discovering,
           connecting, and coordinating event services.
-          Explore three interactive Figma prototypes
+          Explore three prototype task flow demonstrations
           designed around the needs of customers,
           vendors, and event coordinators.
         </p>
@@ -73,25 +107,89 @@ export default function VenexPrototypes() {
             <h4 className="venex-prototype-role">
               {prototype.role}
             </h4>
-            
 
             <p>{prototype.description}</p>
 
-            <a
-              href={prototype.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="venex-prototype-link"
+            <button
+              type="button"
+              className="venex-watch-button"
+              onClick={() => setActivePrototype(prototype)}
             >
-              Launch Figma Prototype
-            </a>
+              <span aria-hidden="true">▶</span>
+              Watch Task Flow
+            </button>
 
           </article>
         ))}
 
       </div>
 
+      {/* CINEMATIC VIDEO MODAL */}
+
+      <dialog
+        ref={dialogRef}
+        className="venex-video-modal"
+        aria-labelledby="venex-video-title"
+        onCancel={(event) => {
+          event.preventDefault()
+          closeVideo()
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeVideo()
+          }
+        }}
+      >
+
+        {activePrototype && (
+          <div className="venex-modal-content">
+
+            <div className="venex-modal-header">
+
+              <div>
+                <span className="venex-modal-eyebrow">
+                  VENEX / USER TASK FLOW
+                </span>
+
+                <h2 id="venex-video-title">
+                  {activePrototype.title}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                className="venex-modal-close"
+                onClick={closeVideo}
+                aria-label="Close video"
+                autoFocus
+              >
+                &times;
+              </button>
+
+            </div>
+
+<video
+  ref={videoRef}
+  key={activePrototype.video}
+  className="venex-modal-video"
+  controls
+  muted
+  playsInline
+  preload="metadata"
+  aria-label={`${activePrototype.title} task flow`}
+>
+  <source
+    src={activePrototype.video}
+    type="video/mp4"
+  />
+
+  Your browser does not support video playback.
+</video>
+          </div>
+        )}
+
+      </dialog>
+
     </main>
   )
 }
-
