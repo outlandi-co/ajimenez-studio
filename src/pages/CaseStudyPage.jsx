@@ -6,23 +6,14 @@ import CaseStudyViewer from "../components/CaseStudyViewer";
 const projects = {
   venex: {
     title: "VENEX",
-    category: "UX/UI Design / Mobile Application",
-    description:
-      "A centralized platform connecting customers, vendors, and event coordinators through streamlined vendor discovery, event opportunities, and event management.",
   },
 
   "yosemite-go": {
     title: "Yosemite Go",
-    category: "UX/UI Design / Gamified Mobile Experience",
-    description:
-      "A gamified mobile app that helps Yosemite visitors discover trails, complete nature-based challenges, and explore with greater confidence.",
   },
 
   "garden-creamery": {
     title: "The Garden Creamery",
-    category: "Responsive Web Design / Front-End Development",
-    description:
-      "A responsive website designed to help customers discover ice cream flavors, explore the brand, and find shop locations through a cohesive digital experience.",
   },
 };
 
@@ -86,24 +77,6 @@ export default function CaseStudyPage() {
         projectSlug={slug}
         title={project.title}
       />
-
-      <section className="case-study-details">
-
-        <span className="case-study-label">
-          ABOUT THE PROJECT
-        </span>
-
-        <h2>{project.title}</h2>
-
-        <p className="case-study-category">
-          {project.category}
-        </p>
-
-        <p className="case-study-description">
-          {project.description}
-        </p>
-
-      </section>
 
     </main>
   );
