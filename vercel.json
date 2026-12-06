@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/case-study/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/skills/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

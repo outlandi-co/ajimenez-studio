@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -9,6 +10,9 @@ import Contact from "./components/Contact";
 import ProjectPage from "./pages/ProjectPage";
 import SkillDock from "./components/SkillDock";
 import SkillPage from "./pages/SkillPage";
+
+// Dynamic Case Study Page
+import CaseStudyPage from "./pages/CaseStudyPage";
 
 // Project prototype pages
 import VenexPrototypes from "./components/VenexPrototypes";
@@ -47,6 +51,12 @@ function App() {
       >
         <Routes>
           <Route path="/" element={<Home />} />
+
+          {/* Dynamic Case Study Viewer */}
+          <Route
+            path="/case-study/:slug"
+            element={<CaseStudyPage />}
+          />
 
           {/* VENEX Prototypes */}
           <Route

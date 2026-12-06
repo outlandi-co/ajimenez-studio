@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+﻿import { Link } from "react-router-dom"
 
 import { useState, useEffect, useRef } from "react"
 import gsap from "gsap"
@@ -24,14 +24,14 @@ const projects = [
     link: null,
     prototypeLink: "/work/venex/prototypes",
 
-    slideLink:
-      "https://docs.google.com/presentation/d/1k6s8PDOJfD_nZpD5sGziPs8gY2tEZ-fWfIF_forqZSY/present",
+    caseStudyLink:
+      "/case-study/venex",
 
     status: "PROTOTYPE"
   },
 
     {
-  slug: "The_Garden_Creamery",
+  slug: "garden-creamery",
   title: "The Garden Creamery",
   desc: "A responsive website designed to help customers discover ice cream flavors, explore the brand, and find shop locations through a cohesive digital experience.",
   category: "Responsive Web Design / Front-End Development",
@@ -40,8 +40,8 @@ const projects = [
 
   link: "https://gardencreamery.netlify.app/",
 
-  slideLink:
-    "https://docs.google.com/presentation/d/1iuJmRDpWVMmfG4l3_cJM7dMDyE7fRzPjsP0UIVax8Nk/present",
+  caseStudyLink:
+    "/case-study/garden-creamery",
 
   status: "LIVE"
 },
@@ -56,8 +56,8 @@ const projects = [
   link: null,
   prototypeLink: "/work/yosemite-go/prototypes",
 
-  slideLink:
-    "https://docs.google.com/presentation/d/1wyn1bzCtrYZi4taNN2cb5dv7y4_7CmrotKsja2dvSA0/present",
+  caseStudyLink:
+    "/case-study/yosemite-go",
 
   status: "PROTOTYPE"
 }
@@ -330,10 +330,7 @@ cards.forEach((card, index) => {
               >
                 {/* CLICKABLE PROJECT IMAGE */}
 
-                <a
-                  href={p.slideLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link to={p.caseStudyLink}
                   aria-label={`View ${p.title} case study`}
                   style={{
                     display: "block",
@@ -345,7 +342,7 @@ cards.forEach((card, index) => {
                     imageName={p.imageName}
                     title={p.title}
                   />
-                </a>
+                </Link>
 
                 {/* LIVE STATUS BADGE */}
 
@@ -404,10 +401,7 @@ cards.forEach((card, index) => {
                       marginTop: "20px"
                     }}
                   >
-                    <a
-                      href={p.slideLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link to={p.caseStudyLink}
                       style={{
                         color: "#00ffcc",
                         fontSize: "13px",
@@ -416,7 +410,7 @@ cards.forEach((card, index) => {
                       }}
                     >
                       View Case Study
-                    </a>
+                    </Link>
 
                     {p.prototypeLink && (
                       <Link
@@ -457,3 +451,4 @@ cards.forEach((card, index) => {
     </section>
   )
 }
+

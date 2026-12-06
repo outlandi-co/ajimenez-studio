@@ -1,0 +1,555 @@
+
+/* =========================================
+   CASE STUDY VIEWER
+   Adam Jimenez Studio
+========================================= */
+
+.case-study-viewer {
+  --case-accent: #00ffcc;
+  --case-background: #080808;
+  --case-border: #333333;
+
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+
+  background: var(--case-background);
+  color: #ffffff;
+  border: 1px solid var(--case-border);
+  border-radius: 16px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.case-study-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.case-study-label {
+  display: block;
+  color: var(--case-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.case-study-header h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(24px, 4vw, 44px);
+  font-weight: 700;
+}
+
+/* =========================================
+   3D COVER FLOW STAGE
+========================================= */
+
+.coverflow-stage {
+  position: relative;
+
+  width: 100%;
+  height: clamp(240px, 48vw, 680px);
+
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    #242424 0%,
+    #101010 55%,
+    #080808 100%
+  );
+
+  border-radius: 12px;
+}
+
+/* =========================================
+   PRESENTATION SLIDES
+========================================= */
+
+.coverflow-slide {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 78%;
+  max-width: 1100px;
+  max-height: 90%;
+  aspect-ratio: 16 / 9;
+
+  padding: 0;
+  margin: 0;
+
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  transform-origin: center center;
+
+  background: #101010;
+  border: 1px solid #444444;
+  border-radius: 8px;
+
+  cursor: pointer;
+  overflow: hidden;
+  backface-visibility: hidden;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+
+  opacity: 0;
+  visibility: hidden;
+
+  will-change: transform, opacity;
+}
+
+.coverflow-slide.active {
+  border-color: rgba(0, 255, 204, 0.65);
+
+  box-shadow:
+    0 0 25px rgba(0, 255, 204, 0.12),
+    0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.coverflow-slide img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   NAVIGATION CONTROLS
+========================================= */
+
+.case-study-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 20px 0;
+}
+
+.case-study-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+  padding: 10px 20px;
+
+  background: #151515;
+  color: #ffffff;
+
+  border: 1px solid #444444;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.case-study-button:hover:not(:disabled) {
+  background: var(--case-accent);
+  color: #000000;
+  border-color: var(--case-accent);
+}
+
+.case-study-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.case-study-button:focus-visible,
+.coverflow-slide:focus-visible,
+.case-study-thumbnail:focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SLIDE COUNTER
+========================================= */
+
+.case-study-counter {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.case-study-counter span {
+  color: #666666;
+}
+
+/* =========================================
+   PROGRESS INDICATOR
+========================================= */
+
+.case-study-progress {
+  width: 100%;
+  height: 3px;
+
+  background: #292929;
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.case-study-progress-fill {
+  height: 100%;
+
+  background: var(--case-accent);
+  border-radius: 10px;
+
+  transition: width 0.4s ease;
+}
+
+/* =========================================
+   AUTOMATIC THUMBNAIL NAVIGATION
+========================================= */
+
+.case-study-thumbnails {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 25px;
+  padding: 8px 4px 15px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #555555 #111111;
+}
+
+.case-study-thumbnail {
+  position: relative;
+
+  flex: 0 0 120px;
+  aspect-ratio: 16 / 9;
+
+  padding: 0;
+
+  background: #161616;
+  border: 2px solid #333333;
+  border-radius: 6px;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  opacity: 0.55;
+
+  transition:
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.case-study-thumbnail:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.case-study-thumbnail.selected {
+  opacity: 1;
+  border-color: var(--case-accent);
+}
+
+.case-study-thumbnail img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.case-study-thumbnail span {
+  position: absolute;
+
+  right: 4px;
+  bottom: 4px;
+
+  padding: 3px 6px;
+
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.case-study-thumbnail.selected span {
+  background: var(--case-accent);
+  color: #000000;
+}
+
+/* =========================================
+   VIEWER INSTRUCTIONS
+========================================= */
+
+.case-study-instructions {
+  margin: 12px 0 0;
+
+  color: #888888;
+  text-align: center;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FULLSCREEN PRESENTATION MODE
+========================================= */
+
+.case-study-viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+  max-height: none;
+
+  padding: 25px;
+
+  background: #080808;
+
+  border: none;
+  border-radius: 0;
+
+  overflow-y: auto;
+}
+
+.case-study-viewer:fullscreen .coverflow-stage {
+  flex: 1;
+  min-height: 200px;
+  height: auto;
+}
+
+.case-study-viewer:fullscreen .coverflow-slide {
+  width: min(85%, calc((100vh - 270px) * 1.7778));
+  max-width: none;
+}
+
+.case-study-viewer:fullscreen .case-study-header,
+.case-study-viewer:fullscreen .case-study-controls,
+.case-study-viewer:fullscreen .case-study-thumbnails {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   EMPTY PROJECT FOLDER
+========================================= */
+
+.case-study-empty {
+  padding: 70px 20px;
+
+  background: #101010;
+  color: #ffffff;
+
+  border: 1px dashed #444444;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.case-study-empty p {
+  color: #999999;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+  .case-study-viewer {
+    padding: 20px;
+  }
+
+  .coverflow-stage {
+    perspective: 1200px;
+    height: clamp(240px, 52vw, 540px);
+  }
+
+  .coverflow-slide {
+    width: 84%;
+  }
+
+  .case-study-thumbnail {
+    flex-basis: 100px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .case-study-viewer {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .case-study-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .case-study-header h1 {
+    font-size: 24px;
+  }
+
+  .case-study-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .coverflow-stage {
+    height: clamp(180px, 65vw, 360px);
+    perspective: 800px;
+  }
+
+  .coverflow-slide {
+    width: 92%;
+    border-radius: 4px;
+  }
+
+  .case-study-controls {
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .case-study-button {
+    font-size: 11px;
+    padding: 10px 12px;
+  }
+
+  .case-study-counter {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .case-study-thumbnails {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .case-study-thumbnail {
+    flex-basis: 80px;
+  }
+
+  .case-study-instructions {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-viewer *,
+  .case-study-viewer *::before,
+  .case-study-viewer *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   COVER FLOW POSITIONING CORRECTION
+========================================= */
+
+.coverflow-stage {
+  height: clamp(220px, 46vw, 680px);
+}
+
+.coverflow-slide {
+  top: 50%;
+  left: 50%;
+
+  width: min(76%, 1100px);
+  height: auto;
+  max-height: none;
+
+  aspect-ratio: 16 / 9;
+
+  transform: none;
+  box-sizing: border-box;
+}
+
+.coverflow-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 600px) {
+  .coverflow-slide {
+    width: 94%;
+  }
+
+  .coverflow-stage {
+    height: clamp(180px, 60vw, 360px);
+  }
+}
+
+.case-study-page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.case-study-page-link {
+  color: #00ffcc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.case-study-page-brand {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 3px;
+}

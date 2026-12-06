@@ -1,0 +1,358 @@
+
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from "react";
+
+import gsap from "gsap";
+import { loadSlides } from "../utils/loadSlides";
+
+import "../styles/CaseStudyViewer.css";
+
+function CoverFlow({ slides, title }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const viewerRef = useRef(null);
+  const slideRefs = useRef([]);
+  const touchStart = useRef(null);
+
+  const totalSlides = slides.length;
+
+  // Navigate between slides.
+  const nextSlide = () => {
+    setActiveIndex((previous) =>
+      Math.min(previous + 1, totalSlides - 1)
+    );
+  };
+
+  const previousSlide = () => {
+    setActiveIndex((previous) =>
+      Math.max(previous - 1, 0)
+    );
+  };
+
+  // Keyboard navigation.
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest("input, textarea, select, [contenteditable]")
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+
+        setActiveIndex((previous) =>
+          Math.min(previous + 1, totalSlides - 1)
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+
+        setActiveIndex((previous) =>
+          Math.max(previous - 1, 0)
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () =>
+      window.removeEventListener("keydown", handleKeyDown);
+  }, [totalSlides]);
+
+  // GSAP 3D Cover Flow animation.
+  useLayoutEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const context = gsap.context(() => {
+      slideRefs.current.forEach((element, index) => {
+        if (!element) return;
+
+        const offset = index - activeIndex;
+        const distance = Math.abs(offset);
+        const isActive = offset === 0;
+
+        gsap.to(element, {
+          x: 0,
+y: 0,
+
+xPercent: -50 + offset * 55,
+yPercent: -50,
+
+          rotationY: isActive
+            ? 0
+            : offset < 0
+              ? 45
+              : -45,
+
+          scale: isActive
+            ? 1
+            : Math.max(0.5, 1 - distance * 0.18),
+
+          autoAlpha:
+            distance > 2
+              ? 0
+              : isActive
+                ? 1
+                : 0.45,
+
+          zIndex: Math.max(0, 100 - distance),
+
+          pointerEvents:
+            distance <= 2 ? "auto" : "none",
+
+          duration: reducedMotion ? 0 : 0.65,
+          ease: "power3.out",
+          force3D: true,
+          overwrite: "auto",
+        });
+      });
+    }, viewerRef);
+
+    return () => context.kill();
+  }, [activeIndex, totalSlides]);
+
+  // Track fullscreen state.
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(
+        document.fullscreenElement === viewerRef.current
+      );
+    };
+
+    document.addEventListener(
+      "fullscreenchange",
+      handleFullscreenChange
+    );
+
+    return () => {
+      document.removeEventListener(
+        "fullscreenchange",
+        handleFullscreenChange
+      );
+    };
+  }, []);
+
+  // Fullscreen mode.
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (viewerRef.current?.requestFullscreen) {
+        await viewerRef.current.requestFullscreen();
+      }
+    } catch (error) {
+      console.error("Fullscreen unavailable:", error);
+    }
+  };
+
+  // Mobile swipe navigation.
+  const handleTouchStart = (event) => {
+    touchStart.current = event.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStart.current === null) return;
+
+    const touchEnd = event.changedTouches[0].clientX;
+    const distance = touchStart.current - touchEnd;
+
+    if (distance > 50) nextSlide();
+    if (distance < -50) previousSlide();
+
+    touchStart.current = null;
+  };
+
+  return (
+    <section
+      className="case-study-viewer"
+      ref={viewerRef}
+      aria-label={`${title} case study presentation`}
+    >
+      {/* Presentation header */}
+
+      <header className="case-study-header">
+        <div>
+          <span className="case-study-label">
+            DESIGN CASE STUDY
+          </span>
+
+          <h1>{title}</h1>
+        </div>
+
+        <button
+          type="button"
+          className="case-study-button"
+          onClick={toggleFullscreen}
+        >
+          {isFullscreen
+            ? "Exit Fullscreen"
+            : "Fullscreen"}
+        </button>
+      </header>
+
+      {/* Animated 3D slide area */}
+
+      <div
+        className="coverflow-stage"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => {
+          touchStart.current = null;
+        }}
+      >
+        {slides.map((slide, index) => (
+          <button
+            type="button"
+            key={slide.id}
+            ref={(element) => {
+              slideRefs.current[index] = element;
+            }}
+            className={`coverflow-slide ${
+              index === activeIndex ? "active" : ""
+            }`}
+            onClick={() => setActiveIndex(index)}
+            tabIndex={index === activeIndex ? 0 : -1}
+            aria-label={`Show slide ${index + 1}`}
+            aria-hidden={
+              Math.abs(index - activeIndex) > 2
+            }
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              draggable={false}
+              loading={
+                Math.abs(index - activeIndex) <= 2
+                  ? "eager"
+                  : "lazy"
+              }
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* Navigation controls */}
+
+      <div className="case-study-controls">
+        <button
+          type="button"
+          className="case-study-button"
+          onClick={previousSlide}
+          disabled={activeIndex === 0}
+        >
+          ← Previous
+        </button>
+
+        <div
+          className="case-study-counter"
+          aria-live="polite"
+        >
+          {String(activeIndex + 1).padStart(2, "0")}
+
+          <span> / </span>
+
+          {String(totalSlides).padStart(2, "0")}
+        </div>
+
+        <button
+          type="button"
+          className="case-study-button"
+          onClick={nextSlide}
+          disabled={activeIndex === totalSlides - 1}
+        >
+          Next →
+        </button>
+      </div>
+
+      {/* Presentation progress bar */}
+
+      <div
+        className="case-study-progress"
+        role="progressbar"
+        aria-label="Presentation progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(
+          ((activeIndex + 1) / totalSlides) * 100
+        )}
+      >
+        <div
+          className="case-study-progress-fill"
+          style={{
+            width: `${
+              ((activeIndex + 1) / totalSlides) * 100
+            }%`,
+          }}
+        />
+      </div>
+
+      {/* Dynamic thumbnails */}
+
+      <div className="case-study-thumbnails">
+        {slides.map((slide, index) => (
+          <button
+            type="button"
+            key={slide.id}
+            className={`case-study-thumbnail ${
+              index === activeIndex ? "selected" : ""
+            }`}
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={
+              index === activeIndex ? "true" : undefined
+            }
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              loading="lazy"
+            />
+
+            <span>
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <p className="case-study-instructions">
+        Use arrow keys, swipe, or select a thumbnail
+        to navigate.
+      </p>
+    </section>
+  );
+}
+
+export default function CaseStudyViewer({
+  projectSlug,
+  title,
+}) {
+  const slides = loadSlides(projectSlug);
+
+  if (!slides.length) {
+    return (
+      <section className="case-study-empty">
+        <h2>{title}</h2>
+        <p>No case study slides are available yet.</p>
+      </section>
+    );
+  }
+
+  return (
+    <CoverFlow
+      key={projectSlug}
+      slides={slides}
+      title={title}
+    />
+  );
+}
