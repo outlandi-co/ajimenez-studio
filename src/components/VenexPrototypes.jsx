@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom"
+﻿import { Link } from "react-router-dom"
 import "../styles/VenexPrototypes.css"
 
 const prototypes = [
   {
     id: "01",
-    title: "Customer",
+    title: "Sofia Martinez",
     role: "Elementary School Teacher",
     description:
       "Discover vendors, filter search results, review vendor details, and successfully send a message to the right vendor for an upcoming event.",
@@ -12,7 +12,7 @@ const prototypes = [
   },
   {
     id: "02",
-    title: "Vendor",
+    title: "Naomi Brooks",
     role: "Professional Photographer",
     description:
       "Discover event opportunities, filter results, review opportunity details, and successfully submit an application that matches the vendor's services.",
@@ -20,7 +20,7 @@ const prototypes = [
   },
   {
     id: "03",
-    title: "Event Coordinator",
+    title: "Daniel Carter",
     role: "Marketing Coordinator",
     description:
       "Access the event dashboard, review vendors needing attention, evaluate vendor details, and approve a vendor for an upcoming event.",
@@ -73,6 +73,7 @@ export default function VenexPrototypes() {
             <h4 className="venex-prototype-role">
               {prototype.role}
             </h4>
+            
 
             <p>{prototype.description}</p>
 
@@ -93,3 +94,4 @@ export default function VenexPrototypes() {
     </main>
   )
 }
+
