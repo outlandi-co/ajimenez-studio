@@ -85,3 +85,312 @@
   outline: 2px solid #69dfe9;
   outline-offset: 4px;
 }
+
+/* =========================================
+   LIVE WEBSITE PROJECT BUTTON
+========================================= */
+
+.project-live-website-button {
+  position: relative;
+  z-index: 10;
+
+  padding: 0;
+  background: transparent;
+  border: none;
+
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.25s ease;
+}
+
+.project-live-website-button:hover {
+  color: #69dfe9;
+}
+
+.project-live-website-button:focus-visible {
+  outline: 2px solid #69dfe9;
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   LIVE WEBSITE MODAL
+========================================= */
+
+.live-website-modal {
+  position: fixed;
+  inset: 0;
+
+  width: min(1600px, 96vw);
+  height: 95vh;
+  height: 95dvh;
+
+  max-width: 96vw;
+  max-height: 95dvh;
+
+  margin: auto;
+  padding: 0;
+
+  background: #090909;
+  color: #fff;
+
+  border: 1px solid rgba(105, 223, 233, 0.3);
+  border-radius: 16px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.live-website-modal::backdrop {
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.live-website-content {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  padding: 20px;
+  gap: 14px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.live-website-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.live-website-eyebrow {
+  color: #69dfe9;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.live-website-header h2 {
+  margin: 8px 0 0;
+  color: #fff;
+  font-size: 24px;
+}
+
+.live-website-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  background: #171717;
+  color: #fff;
+
+  border: 1px solid #333;
+  border-radius: 50%;
+
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.live-website-close:hover {
+  background: #69dfe9;
+  color: #000;
+}
+
+
+/* =========================================
+   RESPONSIVE DEVICE TOOLBAR
+========================================= */
+
+.live-website-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  padding: 12px;
+
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 10px;
+}
+
+.live-website-devices,
+.live-website-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.live-website-toolbar button,
+.live-website-toolbar a {
+  padding: 10px 16px;
+
+  background: transparent;
+  color: #aaa;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.live-website-toolbar button:hover,
+.live-website-toolbar a:hover {
+  color: #69dfe9;
+}
+
+.live-website-toolbar button.active {
+  color: #69dfe9;
+  background: rgba(105, 223, 233, 0.12);
+  border-color: rgba(105, 223, 233, 0.4);
+}
+
+.live-website-modal button:focus-visible,
+.live-website-modal a:focus-visible {
+  outline: 2px solid #69dfe9;
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   INTERACTIVE WEBSITE VIEWPORT
+========================================= */
+
+.live-website-stage {
+  display: flex;
+  justify-content: center;
+
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+
+  background: #050505;
+
+  border: 1px solid #292929;
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.live-website-frame {
+  display: block;
+
+  height: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+
+  background: #fff;
+  border: none;
+
+  transition: width 0.35s ease;
+}
+
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.live-website-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  color: #69dfe9;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   FULLSCREEN MODE
+========================================= */
+
+.live-website-modal:fullscreen {
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+  max-height: none;
+
+  border: none;
+  border-radius: 0;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .live-website-modal {
+    width: 98vw;
+    max-width: 98vw;
+    border-radius: 10px;
+  }
+
+  .live-website-content {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .live-website-header h2 {
+    font-size: 20px;
+  }
+
+  .live-website-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .live-website-toolbar {
+    padding: 8px;
+  }
+
+  .live-website-toolbar button,
+  .live-website-toolbar a {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .live-website-footer {
+    font-size: 10px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-website-frame {
+    transition: none;
+  }
+}

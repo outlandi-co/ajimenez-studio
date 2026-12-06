@@ -6,6 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 import "../styles/Projects.css"
 
+import LiveWebsiteModal from "./LiveWebsiteModal"
+
 gsap.registerPlugin(ScrollTrigger)
 
 // ==========================================
@@ -134,7 +136,8 @@ function ProjectImage({ imageName, title }) {
 
 export default function Projects() {
   const [columns, setColumns] = useState(3)
-  const sectionRef = useRef(null)
+const [activeWebsite, setActiveWebsite] = useState(null)
+const sectionRef = useRef(null)
 
   // ========================================
   // GSAP SCROLL ANIMATION
@@ -427,19 +430,13 @@ cards.forEach((card, index) => {
                     )}
 
                     {p.link && (
-  <a
-    href={p.link}
-    target="_blank"
-    rel="noopener noreferrer"
-    style={{
-      color: "#fff",
-      fontSize: "13px",
-      fontWeight: 600,
-      textDecoration: "none"
-    }}
+  <button
+    type="button"
+    className="project-live-website-button"
+    onClick={() => setActiveWebsite(p)}
   >
     View Live Website
-  </a>
+  </button>
 )}
                   </div>
                 </div>
@@ -447,7 +444,15 @@ cards.forEach((card, index) => {
             </div>
           ))}
         </div>
-      </div>
+            </div>
+
+      {activeWebsite && (
+        <LiveWebsiteModal
+          project={activeWebsite}
+          onClose={() => setActiveWebsite(null)}
+        />
+      )}
+
     </section>
   )
 }
