@@ -26,16 +26,12 @@ const projects = {
   },
 };
 
-const projectKeys = Object.keys(projects);
-
 export default function CaseStudyPage() {
   const { slug } = useParams();
 
   const project = Object.hasOwn(projects, slug)
     ? projects[slug]
     : null;
-
-  const currentIndex = projectKeys.indexOf(slug);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -69,17 +65,6 @@ export default function CaseStudyPage() {
       </main>
     );
   }
-
-  const previousProject =
-    projectKeys[
-      (currentIndex - 1 + projectKeys.length) %
-        projectKeys.length
-    ];
-
-  const nextProject =
-    projectKeys[
-      (currentIndex + 1) % projectKeys.length
-    ];
 
   return (
     <main className="case-study-page">
@@ -119,33 +104,6 @@ export default function CaseStudyPage() {
         </p>
 
       </section>
-
-      <nav
-        className="case-study-project-navigation"
-        aria-label="Case study navigation"
-      >
-        <Link
-          to={`/case-study/${previousProject}`}
-          className="case-study-project-link"
-        >
-          <span>&larr; PREVIOUS PROJECT</span>
-
-          <strong>
-            {projects[previousProject].title}
-          </strong>
-        </Link>
-
-        <Link
-          to={`/case-study/${nextProject}`}
-          className="case-study-project-link next"
-        >
-          <span>NEXT PROJECT &rarr;</span>
-
-          <strong>
-            {projects[nextProject].title}
-          </strong>
-        </Link>
-      </nav>
 
     </main>
   );
