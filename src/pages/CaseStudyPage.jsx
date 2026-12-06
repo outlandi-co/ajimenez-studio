@@ -9,7 +9,6 @@ const projects = {
     category: "UX/UI Design / Mobile Application",
     description:
       "A centralized platform connecting customers, vendors, and event coordinators through streamlined vendor discovery, event opportunities, and event management.",
-    prototypeLink: "/work/venex/prototypes",
   },
 
   "yosemite-go": {
@@ -17,7 +16,6 @@ const projects = {
     category: "UX/UI Design / Gamified Mobile Experience",
     description:
       "A gamified mobile app that helps Yosemite visitors discover trails, complete nature-based challenges, and explore with greater confidence.",
-    prototypeLink: "/work/yosemite-go/prototypes",
   },
 
   "garden-creamery": {
@@ -25,7 +23,6 @@ const projects = {
     category: "Responsive Web Design / Front-End Development",
     description:
       "A responsive website designed to help customers discover ice cream flavors, explore the brand, and find shop locations through a cohesive digital experience.",
-    liveLink: "https://gardencreamery.netlify.app/",
   },
 };
 
@@ -120,30 +117,6 @@ export default function CaseStudyPage() {
         <p className="case-study-description">
           {project.description}
         </p>
-
-        <div className="case-study-actions">
-
-          {project.prototypeLink && (
-            <Link
-              to={project.prototypeLink}
-              className="case-study-action-button"
-            >
-              View Interactive Prototypes &rarr;
-            </Link>
-          )}
-
-          {project.liveLink && (
-            <a
-              href={project.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="case-study-action-button"
-            >
-              View Live Website &#8599;
-            </a>
-          )}
-
-        </div>
 
       </section>
 
