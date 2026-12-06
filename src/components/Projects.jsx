@@ -427,20 +427,20 @@ cards.forEach((card, index) => {
                     )}
 
                     {p.link && (
-                      <a
-                        href={p.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          color: "#fff",
-                          fontSize: "13px",
-                          textDecoration: "underline",
-                          textUnderlineOffset: "4px"
-                        }}
-                      >
-                        View Live Website
-                      </a>
-                    )}
+  <a
+    href={p.link}
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{
+      color: "#fff",
+      fontSize: "13px",
+      fontWeight: 600,
+      textDecoration: "none"
+    }}
+  >
+    View Live Website
+  </a>
+)}
                   </div>
                 </div>
               </div>
