@@ -1,8 +1,17 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { skills } from "../utils/data/skills";
 import "../styles/skillDock.css";
+
+// ==========================================
+// SKILL DOCK VISIBILITY SETTINGS
+// false = hidden | true = visible
+// ==========================================
+
+const SHOW_RELATED_WORK = false;
+const SHOW_EXPLORE_SKILLSET = false;
 
 const skillIcons = {
   "web-design": {
@@ -259,24 +268,40 @@ export default function SkillDock() {
             ))}
           </div>
 
-          <span className="skill-small-heading">
-            RELATED WORK
-          </span>
+          {/* ==========================================
+              OPTIONAL RELATED WORK SECTION
+              Controlled by SHOW_RELATED_WORK
+          ========================================== */}
 
-          <ul className="skill-projects">
-            {selected.projects.map(project => (
-              <li key={project}>{project}</li>
-            ))}
-          </ul>
+          {SHOW_RELATED_WORK && (
+            <>
+              <span className="skill-small-heading">
+                RELATED WORK
+              </span>
 
-          <button
-            type="button"
-            className="skill-view-button"
-            onClick={() => goToSkill(selected.slug)}
-          >
-            Explore Skillset
-            <span aria-hidden="true">↗</span>
-          </button>
+              <ul className="skill-projects">
+                {selected.projects.map(project => (
+                  <li key={project}>{project}</li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {/* ==========================================
+              OPTIONAL EXPLORE SKILLSET BUTTON
+              Controlled by SHOW_EXPLORE_SKILLSET
+          ========================================== */}
+
+          {SHOW_EXPLORE_SKILLSET && (
+            <button
+              type="button"
+              className="skill-view-button"
+              onClick={() => goToSkill(selected.slug)}
+            >
+              Explore Skillset
+              <span aria-hidden="true">↗</span>
+            </button>
+          )}
         </aside>
       )}
     </>
