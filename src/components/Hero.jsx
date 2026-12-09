@@ -15,6 +15,7 @@ export default function Hero() {
           "h1",
           "h2",
           ".tagline",
+          ".hero-description",
           ".button"
         ],
         {
@@ -38,8 +39,20 @@ export default function Hero() {
   return (
     <section className="hero" ref={heroRef}>
       <h1>Adam Jimenez</h1>
+
       <h2>Creative Technologist</h2>
-      <p className="tagline">From Ideation to Creation</p>
+
+      <p className="tagline">
+        From Ideation to Creation
+      </p>
+
+      <p className="hero-description">
+        I combine interaction design, visual storytelling,
+        and front-end development to simplify complex workflows,
+        improve information discovery, and create intuitive,
+        responsive digital experiences that help people make
+        informed decisions.
+      </p>
 
       <a href="#projects" className="button">
         View Work

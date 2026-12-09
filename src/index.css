@@ -303,3 +303,87 @@ body {
 [data-acsb="widget"] {
   display: none !important;
 }
+
+/* =========================================
+   HERO PROFESSIONAL DESCRIPTION
+========================================= */
+
+.hero .hero-description {
+  max-width: 680px;
+
+  margin: 16px auto 28px;
+  padding: 0 20px;
+
+  color: #cccccc;
+
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.8;
+
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .hero .hero-description {
+    max-width: 90%;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 12px auto 24px;
+    padding: 0;
+  }
+}
+
+/* =========================================
+   HERO VIEW WORK BUTTON
+========================================= */
+
+.hero .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 32px;
+
+  background: transparent;
+  color: #00ffcc;
+
+  border: 1px solid #00ffcc;
+  border-radius: 6px;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero .button:hover {
+  background: #00ffcc;
+  color: #101010;
+
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+  transform: translateY(-2px);
+}
+
+.hero .button:focus-visible {
+  outline: 2px solid #00ffcc;
+  outline-offset: 5px;
+}
+
+.hero .button:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .button {
+    transition: none;
+  }
+
+  .hero .button:hover {
+    transform: none;
+  }
+}

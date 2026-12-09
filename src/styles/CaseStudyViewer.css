@@ -553,3 +553,138 @@
   font-size: 11px;
   letter-spacing: 3px;
 }
+
+/* =========================================
+   CASE STUDY PROTOTYPE SPLIT VIEW
+========================================= */
+
+.case-study-presentation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.case-study-presentation-grid--open {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(300px, 38%);
+}
+
+.case-study-presentation-grid--open
+.coverflow-stage {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 260px;
+  aspect-ratio: 16 / 10;
+}
+
+.case-study-presentation-grid--open
+.coverflow-slide {
+  width: 90%;
+}
+
+/* =========================================
+   TABLET AND MOBILE SPLIT VIEW
+========================================= */
+
+@media (max-width: 1024px) {
+  .case-study-presentation-grid--open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-study-presentation-grid--open
+  .coverflow-stage {
+    min-height: 0;
+    aspect-ratio: auto;
+    height: clamp(240px, 52vw, 540px);
+  }
+}
+
+@media (max-width: 600px) {
+  .case-study-presentation-grid--open
+  .coverflow-stage {
+    height: clamp(180px, 60vw, 360px);
+  }
+
+  .case-study-presentation-grid--open
+  .coverflow-slide {
+    width: 94%;
+  }
+}
+/* =========================================
+   KEY DESIGN DECISION NAVIGATION
+========================================= */
+
+.case-study-decisions {
+  margin: 24px 0;
+}
+
+.case-study-decisions h2 {
+  color: #00ffcc;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.case-study-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.case-study-decision-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  text-align: left;
+  background: #151515;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.case-study-decision-button:hover,
+.case-study-decision-button.selected {
+  background: #102522;
+  border-color: #00ffcc;
+}
+
+.case-study-decision-button:focus-visible {
+  outline: 2px solid #00ffcc;
+  outline-offset: 4px;
+}
+
+.case-study-decision-button span {
+  color: #00ffcc;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.case-study-decision-button strong {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.case-study-decision-button small {
+  color: #aaaaaa;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .case-study-decision-grid {
+    grid-template-columns: 1fr;
+  }
+}

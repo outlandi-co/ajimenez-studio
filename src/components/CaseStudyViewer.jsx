@@ -10,8 +10,39 @@ import gsap from "gsap";
 import { loadSlides } from "../utils/loadSlides";
 
 import "../styles/CaseStudyViewer.css";
+import CaseStudyDrawer from "./CaseStudyDrawer";
 
-function CoverFlow({ slides, title }) {
+const VENEX_DECISIONS = [
+  {
+    id: "sofia",
+    index: 9,
+    role: "Customer",
+    persona: "Sofia Martinez",
+    title: "Vendor Search & Filters",
+    description: "Find the right vendor, filter results, and successfully make contact.",
+    video: "/videos/venex/Sofia_Martinez_Task_Flow.mp4",
+  },
+  {
+    id: "naomi",
+    index: 10,
+    role: "Vendor",
+    persona: "Naomi Brooks",
+    title: "Event Discovery & Application",
+    description: "Discover event opportunities and successfully submit an application.",
+    video: "/videos/venex/Naomi_Brooks_Task_Flow.mp4",
+  },
+  {
+    id: "daniel",
+    index: 11,
+    role: "Coordinator",
+    persona: "Daniel Carter",
+    title: "Vendor Approval & Confirmation",
+    description: "Review vendors needing attention and confirm a vendor approval.",
+    video: "/videos/venex/Daniel_Carter_Task_Flow.mp4",
+  },
+];
+
+function CoverFlow({ slides, title, projectSlug }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -20,6 +51,25 @@ function CoverFlow({ slides, title }) {
   const touchStart = useRef(null);
 
   const totalSlides = slides.length;
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const decisions = projectSlug === "venex"
+    ? VENEX_DECISIONS.filter(
+        (decision) => decision.index < totalSlides
+      )
+    : [];
+
+  const activeDecision = decisions.find(
+    (decision) => decision.index === activeIndex
+  );
+
+  const showDrawer = drawerOpen && Boolean(activeDecision);
+
+  const openDecision = (decision) => {
+    setActiveIndex(decision.index);
+    setDrawerOpen(true);
+  };
 
   // Navigate between slides.
   const nextSlide = () => {
@@ -39,7 +89,7 @@ function CoverFlow({ slides, title }) {
     const handleKeyDown = (event) => {
       if (
         event.target instanceof HTMLElement &&
-        event.target.closest("input, textarea, select, [contenteditable]")
+        event.target.closest("input, textarea, select, [contenteditable], .case-study-drawer, video")
       ) {
         return;
       }
@@ -200,6 +250,58 @@ yPercent: -50,
         </button>
       </header>
 
+      {decisions.length > 0 && (
+        <section
+          className="case-study-decisions"
+          aria-label="Key design decisions"
+        >
+          <h2>Explore Key Design Decisions</h2>
+
+          <div className="case-study-decision-grid">
+            {decisions.map((decision) => (
+              <button
+                key={decision.id}
+                type="button"
+                className={`case-study-decision-button ${
+                  activeIndex === decision.index
+                    ? "selected"
+                    : ""
+                }`}
+                aria-pressed={activeIndex === decision.index}
+                onClick={() => openDecision(decision)}
+              >
+                <span>{decision.role}</span>
+                <strong>{decision.title}</strong>
+                <small>
+                  Slide {decision.index + 1}
+                  {" \u2192"}
+                </small>
+              </button>
+            ))}
+          </div>
+
+          {activeDecision && !showDrawer && (
+            <button
+              type="button"
+              className="case-study-button"
+              onClick={() => setDrawerOpen(true)}
+            >
+              Watch {activeDecision.persona} Task Flow
+            </button>
+          )}
+        </section>
+      )}
+
+      <div
+        className={`case-study-presentation-grid ${
+          showDrawer
+            ? "case-study-presentation-grid--open"
+            : ""
+        }`}
+      >
+
+      <div className="case-study-slides-column">
+
       {/* Animated 3D slide area */}
 
       <div
@@ -241,7 +343,7 @@ yPercent: -50,
         ))}
       </div>
 
-      {/* Navigation controls */}
+        {/* Navigation controls */}
 
       <div className="case-study-controls">
         <button
@@ -329,6 +431,18 @@ yPercent: -50,
         Use arrow keys, swipe, or select a thumbnail
         to navigate.
       </p>
+
+        </div>
+
+        {showDrawer && (
+          <CaseStudyDrawer
+            decision={activeDecision}
+            onClose={() => setDrawerOpen(false)}
+          />
+        )}
+
+      </div>
+
     </section>
   );
 }
@@ -351,6 +465,7 @@ export default function CaseStudyViewer({
   return (
     <CoverFlow
       key={projectSlug}
+      projectSlug={projectSlug}
       slides={slides}
       title={title}
     />
