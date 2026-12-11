@@ -47,12 +47,11 @@ export default function Hero() {
       </p>
 
       <p className="hero-description">
-        I combine interaction design, visual storytelling,
-        and front-end development to simplify complex workflows,
-        improve information discovery, and create intuitive,
-        responsive digital experiences that help people make
-        informed decisions.
-      </p>
+  I bridge interaction design, software development,
+  and visual storytelling to simplify complex systems
+  and transform ideas into intuitive, functional,
+  and immersive digital experiences.
+</p>
 
       <a href="#projects" className="button">
         View Work

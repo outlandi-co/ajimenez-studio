@@ -237,22 +237,25 @@ export default function About() {
             Bridging Creativity and Technology.
           </h3>
 
-          <p style={styles.paragraph}>
-            I am a Creative Technologist focused on combining
-            design, development, and visual storytelling into
-            cohesive digital experiences. My work spans UX/UI
-            design, full-stack web development, photography,
-            videography, and motion graphics.
+                    <p style={styles.paragraph}>
+            As a Creative Technologist, I combine interaction
+            design, full-stack development, and visual storytelling
+            to solve complex problems and create intuitive,
+            functional digital experiences. I am particularly
+            interested in simplifying complex workflows and
+            transforming creative concepts into interactive
+            solutions that serve meaningful human needs.
           </p>
 
           <p style={styles.paragraph}>
             My education at Academy of Art University allows
-            me to build upon my existing experience while
-            exploring new creative technologies and expanding
-            my understanding of human-centered design. I strive
-            to bridge the gap between functionality and
-            aesthetics, transforming ideas into meaningful
-            experiences.
+            me to build upon my existing experience in UX/UI
+            design, software development, photography,
+            videography, and motion graphics while exploring
+            immersive environments, real-time 3D, and emerging
+            technologies. My goal is to bridge the gap between
+            design and engineering, bringing ideas to life
+            from initial concept to functional implementation.
           </p>
 
         </div>
@@ -275,12 +278,13 @@ export default function About() {
           </p>
 
           <p style={styles.paragraph}>
-            My military experience taught me to perform under
-            pressure, collaborate within structured systems,
-            and remain focused on achieving objectives. These
-            principles continue to influence how I approach
-            problem-solving, design challenges, software
-            development, and professional collaboration.
+            My military experience taught me to navigate
+            complex systems, think analytically, collaborate
+            within diverse teams, and perform under pressure.
+            These principles continue to influence my approach
+            to interaction design, software development, and
+            technical problem-solving, combining creative
+            exploration with precision, purpose, and execution.
           </p>
 
         </div>

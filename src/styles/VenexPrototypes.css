@@ -352,3 +352,210 @@
   }
 
 }
+
+
+/* ==========================================
+   INTERACTIVE EXPERIENCE REFINEMENT
+========================================== */
+
+.venex-experience-section {
+  margin-bottom: 80px;
+}
+
+.venex-experience-heading {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.venex-experience-intro {
+  color: #b5b5b5;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.venex-prototype-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.venex-prototype-card h3 {
+  color: #ffffff;
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.venex-persona-name {
+  color: #69dfe9;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.venex-prototype-card .venex-persona-role {
+  color: #b5b5b5;
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.venex-prototype-card .venex-task-description {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+/* ==========================================
+   EXPERIENCE ACTIONS
+========================================== */
+
+.venex-experience-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.venex-launch-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  padding: 15px 18px;
+  box-sizing: border-box;
+
+  background: #69dfe9;
+  color: #101820;
+
+  border: 1px solid #69dfe9;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.venex-launch-button:hover {
+  background: #ffffff;
+  color: #101820;
+  border-color: #ffffff;
+}
+
+.venex-launch-button span {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.venex-experience-actions .venex-watch-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  box-sizing: border-box;
+
+  background: transparent;
+  color: #69dfe9;
+
+  border: 1px solid rgba(105, 223, 233, 0.3);
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.venex-experience-actions .venex-watch-button:hover {
+  background: rgba(105, 223, 233, 0.08);
+  border-color: #69dfe9;
+  color: #ffffff;
+}
+
+/* ==========================================
+   FULL CASE STUDY
+========================================== */
+
+.venex-case-study-link {
+  display: inline-flex;
+  align-items: center;
+
+  color: #69dfe9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  padding: 12px 0;
+
+  transition: color 0.25s ease;
+}
+
+.venex-case-study-link:hover {
+  color: #ffffff;
+}
+
+.venex-case-study-footer {
+  padding: 40px 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.venex-case-study-footer h2 {
+  color: #ffffff;
+  font-size: clamp(24px, 4vw, 36px);
+  margin: 14px 0;
+}
+
+.venex-case-study-footer p {
+  max-width: 650px;
+  color: #b5b5b5;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.venex-launch-button:focus-visible,
+.venex-case-study-link:focus-visible {
+  outline: 2px solid #69dfe9;
+  outline-offset: 5px;
+}
+
+/* ==========================================
+   RESPONSIVE EXPERIENCE
+========================================== */
+
+@media (max-width: 640px) {
+
+  .venex-experience-section {
+    margin-bottom: 50px;
+  }
+
+  .venex-launch-button {
+    font-size: 13px;
+    padding: 14px;
+  }
+
+  .venex-case-study-footer {
+    padding: 30px 0;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .venex-launch-button,
+  .venex-watch-button,
+  .venex-case-study-link {
+    transition: none;
+  }
+
+}

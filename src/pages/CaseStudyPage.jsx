@@ -2,6 +2,7 @@
 import { Link, useParams } from "react-router-dom";
 
 import CaseStudyViewer from "../components/CaseStudyViewer";
+import ProjectExperiences from "../components/ProjectExperiences";
 
 const projects = {
   venex: {
@@ -42,6 +43,7 @@ export default function CaseStudyPage() {
     return (
       <main className="case-study-page">
         <div className="case-study-empty">
+
           <h1>Case Study Not Found</h1>
 
           <p>The requested project could not be located.</p>
@@ -52,6 +54,7 @@ export default function CaseStudyPage() {
           >
             Return to Portfolio
           </Link>
+
         </div>
       </main>
     );
@@ -61,6 +64,7 @@ export default function CaseStudyPage() {
     <main className="case-study-page">
 
       <nav className="case-study-page-nav">
+
         <Link
           to="/#projects"
           className="case-study-page-link"
@@ -71,7 +75,34 @@ export default function CaseStudyPage() {
         <span className="case-study-page-brand">
           ADAM JIMENEZ STUDIO
         </span>
+
       </nav>
+
+      {/* DIRECT INTERACTIVE EXPERIENCES */}
+
+      {(slug === "venex" || slug === "yosemite-go") && (
+        <section
+          className="case-study-interactive-experiences"
+          aria-label={`${project.title} interactive experiences`}
+        >
+
+          <h2>{project.title}</h2>
+
+          <p className="case-study-experience-intro">
+            Experience the design firsthand by exploring
+            an interactive user task flow, or continue
+            below to review the complete design process.
+          </p>
+
+          <ProjectExperiences
+            projectSlug={slug}
+            projectTitle={project.title}
+          />
+
+        </section>
+      )}
+
+      {/* EXISTING CASE STUDY VIEWER */}
 
       <CaseStudyViewer
         projectSlug={slug}

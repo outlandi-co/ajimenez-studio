@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import "../styles/Projects.css"
 
 import LiveWebsiteModal from "./LiveWebsiteModal"
+import ProjectExperiences from "./ProjectExperiences"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -391,9 +392,16 @@ cards.forEach((card, index) => {
                     }}
                   >
                     {p.desc}
-                  </p>
+</p>
 
-                  {/* PROJECT LINKS */}
+{/* DIRECT INTERACTIVE EXPERIENCES */}
+
+<ProjectExperiences
+  projectSlug={p.slug}
+  projectTitle={p.title}
+/>
+
+{/* PROJECT LINKS */}
 
                   <div
                     style={{
@@ -425,7 +433,7 @@ cards.forEach((card, index) => {
                           textDecoration: "none"
                         }}
                       >
-                        View Prototypes
+                        Watch Demonstrations
                       </Link>
                     )}
 

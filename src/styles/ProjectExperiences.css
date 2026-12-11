@@ -1,0 +1,289 @@
+﻿/* HOMEPAGE INTERACTIVE EXPERIENCES */
+
+.project-experiences {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.project-experiences-heading {
+  margin: 0 0 14px;
+  color: #69dfe9;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.project-experiences-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-experience-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  padding: 12px 14px;
+  box-sizing: border-box;
+
+  background: rgba(105, 223, 233, 0.04);
+  border: 1px solid rgba(105, 223, 233, 0.18);
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project-experience-button:hover {
+  background: rgba(105, 223, 233, 0.12);
+  border-color: #69dfe9;
+  transform: translateX(3px);
+}
+
+.project-experience-information {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.project-experience-title {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-experience-persona {
+  color: #b5b5b5;
+  font-size: 11px;
+}
+
+.project-experience-arrow {
+  color: #69dfe9;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* CINEMATIC INTERACTIVE MODAL */
+
+.project-experience-modal {
+  width: min(1440px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+
+  padding: 0;
+  margin: auto;
+
+  background: #090909;
+  color: #ffffff;
+
+  border: 1px solid rgba(105, 223, 233, 0.3);
+  border-radius: 16px;
+
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.project-experience-modal::backdrop {
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.project-experience-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+}
+
+.project-experience-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-experience-eyebrow {
+  color: #69dfe9;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.project-experience-modal-header h2 {
+  color: #ffffff;
+  font-size: clamp(22px, 3vw, 32px);
+  margin: 8px 0;
+}
+
+.project-experience-modal-header p {
+  color: #b5b5b5;
+  font-size: 13px;
+  margin: 0;
+}
+
+.project-experience-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  background: #171717;
+  color: #ffffff;
+
+  border: 1px solid #333333;
+  border-radius: 50%;
+
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.project-experience-close:hover {
+  background: #69dfe9;
+  color: #000000;
+}
+
+/* FIGMA INTERACTIVE VIEWPORT */
+
+.project-experience-viewport {
+  width: 100%;
+  background: #000000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.project-experience-iframe {
+  display: block;
+  width: 100%;
+  height: 72vh;
+  height: 72dvh;
+  border: none;
+}
+
+.project-experience-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  color: #b5b5b5;
+  font-size: 12px;
+}
+
+.project-experience-modal-footer a {
+  color: #69dfe9;
+  text-decoration: none;
+}
+
+.project-experience-button:focus-visible,
+.project-experience-close:focus-visible,
+.project-experience-modal-footer a:focus-visible {
+  outline: 2px solid #69dfe9;
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 768px) {
+  .project-experience-modal {
+    width: 98vw;
+    max-width: 98vw;
+    border-radius: 10px;
+  }
+
+  .project-experience-modal-content {
+    padding: 12px;
+  }
+
+  .project-experience-iframe {
+    height: 68dvh;
+  }
+
+  .project-experience-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-experience-button {
+    transition: none;
+  }
+
+  .project-experience-button:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   CASE STUDY INTERACTIVE EXPERIENCES
+========================================== */
+
+.case-study-interactive-experiences {
+  margin: 30px 0 50px;
+  padding: 30px;
+  background: rgba(17, 20, 27, 0.75);
+  border: 1px solid rgba(105, 223, 233, 0.18);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.case-study-interactive-experiences h2 {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 15px;
+}
+
+.case-study-experience-intro {
+  color: #b5b5b5;
+  max-width: 750px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.case-study-interactive-experiences
+.project-experiences-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.case-study-interactive-experiences
+.project-experience-button {
+  height: 100%;
+  min-height: 85px;
+}
+
+@media (max-width: 768px) {
+
+  .case-study-interactive-experiences {
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .case-study-interactive-experiences
+  .project-experiences-list {
+    grid-template-columns: 1fr;
+  }
+
+}
