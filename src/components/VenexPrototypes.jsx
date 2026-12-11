@@ -177,15 +177,15 @@ export default function VenexPrototypes() {
               <div className="venex-experience-actions">
 
                 <a
-                  href={prototype.prototypeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="venex-launch-button"
-                  aria-label={`Launch ${prototype.task} interactive prototype (opens in a new tab)`}
-                >
-                  Launch Interactive Prototype
-                  <span aria-hidden="true">↗</span>
-                </a>
+  href={prototype.prototypeUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="venex-figma-link"
+  aria-label={`Open ${prototype.task} in Figma (opens in a new tab)`}
+>
+  Open in Figma
+  <span aria-hidden="true">↗</span>
+</a>
 
                 <button
                   type="button"

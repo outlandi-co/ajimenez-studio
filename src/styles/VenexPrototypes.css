@@ -559,3 +559,25 @@
   }
 
 }
+
+.venex-figma-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #69dfe9;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+
+.venex-figma-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.venex-figma-link:focus-visible {
+  outline: 2px solid #69dfe9;
+  outline-offset: 4px;
+}
