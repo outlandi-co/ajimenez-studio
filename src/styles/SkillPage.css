@@ -122,3 +122,54 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* FEATURED SKILL PROJECT */
+
+.skill-featured-project {
+  overflow: hidden;
+  border: 1px solid #44515e;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+}
+
+.skill-featured-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #05070b;
+}
+
+.skill-featured-content {
+  padding: clamp(20px, 4vw, 40px);
+}
+
+.skill-featured-content h3 {
+  font-size: clamp(24px, 4vw, 38px);
+  margin: 12px 0 20px;
+}
+
+.skill-featured-content > p {
+  color: #c8d0d8;
+  line-height: 1.8;
+}
+
+.skill-featured-meta {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.skill-featured-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 24px 0;
+  color: #72dfe9;
+}
+
+.skill-featured-credit {
+  margin-top: 24px;
+  font-size: 13px;
+}

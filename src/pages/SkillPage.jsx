@@ -73,6 +73,54 @@ export default function SkillPage() {
 
         {/* SELECTED WORK — TEMPORARILY HIDDEN */}
 
+
+        {skill.featuredProject && (
+          <section className="skill-page-section">
+            <h2>Selected Work</h2>
+
+            <article className="skill-featured-project">
+
+              <video
+  className="skill-featured-video"
+  src={skill.featuredProject.video}
+  poster={skill.featuredProject.poster}
+  controls
+  playsInline
+  preload="metadata"
+  aria-label={skill.featuredProject.title}
+/>
+
+              <div className="skill-featured-content">
+
+                <p className="skill-featured-meta">
+                  {skill.featuredProject.type} / {skill.featuredProject.year}
+                </p>
+
+                <h3>{skill.featuredProject.title}</h3>
+
+                <p>{skill.featuredProject.description}</p>
+
+                <div className="skill-featured-specs">
+                  <span>{skill.featuredProject.duration}</span>
+                  <span>{skill.featuredProject.resolution}</span>
+                  <span>{skill.featuredProject.frameRate}</span>
+                </div>
+
+                <div className="skill-page-tools">
+                  {skill.featuredProject.tools.map(tool => (
+                    <span key={tool}>{tool}</span>
+                  ))}
+                </div>
+
+                <p className="skill-featured-credit">
+                  {skill.featuredProject.credit}
+                </p>
+
+              </div>
+            </article>
+          </section>
+        )}
+
         {SHOW_SELECTED_WORK && (
           <section className="skill-page-section">
 

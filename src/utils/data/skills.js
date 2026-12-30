@@ -48,6 +48,29 @@ export const skills = [
     description:
       "I create motion graphics, video edits, and animated visual experiences that communicate ideas through timing and storytelling.",
     tools: ["After Effects", "Premiere Pro", "Motion Graphics"],
-    projects: ["Roller Coaster Motion Project"]
+    projects: ["Roller Coaster Motion Project"],
+    featuredProject: {
+      "title": "FROZAVIK - Arctic Lingonberry",
+      "type": "Motion Graphics / Concept Commercial",
+      "year": "2026",
+      "video": "/videos/frozavik-commercial.mp4",
+      "poster": "/images/frozavik-poster.png",
+      "description": "A 15-second conceptual beverage commercial inspired by Arctic landscapes and Scandinavian visual design. Featuring product compositing, particle effects, animated condensation, typography, and cinematic sound design.",
+      "duration": "15 seconds",
+      "resolution": "1920 x 1080",
+      "frameRate": "24 fps",
+      "tools": [
+  "AI-Assisted Design",
+  "Adobe Photoshop",
+  "Adobe After Effects",
+  "Adobe Media Encoder",
+  "Particle Playground",
+  "Expressions",
+  "Luma Mattes",
+  "Trim Paths",
+  "Sound Design"
+],
+      "credit": "Personal concept project featuring AI-assisted visual and audio assets, compositing, animation, and audio mixing."
+    }
   }
 ];

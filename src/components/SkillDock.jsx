@@ -273,6 +273,30 @@ export default function SkillDock() {
               Controlled by SHOW_RELATED_WORK
           ========================================== */}
 
+
+          {selected.featuredProject && (
+            <>
+              <div className="skill-divider" />
+
+              <span className="skill-small-heading">
+                SELECTED WORK
+              </span>
+
+              <h3>{selected.featuredProject.title}</h3>
+
+              <p>{selected.featuredProject.type}</p>
+
+              <button
+                type="button"
+                className="skill-view-button"
+                onClick={() => goToSkill(selected.slug)}
+              >
+                View Commercial
+                <span aria-hidden="true">&#8599;</span>
+              </button>
+            </>
+          )}
+
           {SHOW_RELATED_WORK && (
             <>
               <span className="skill-small-heading">
