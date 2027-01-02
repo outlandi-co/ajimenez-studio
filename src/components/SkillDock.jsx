@@ -274,7 +274,7 @@ export default function SkillDock() {
           ========================================== */}
 
 
-          {selected.featuredProject && (
+          {(selected.featuredProjects?.length ?? 0) > 0 && (
             <>
               <div className="skill-divider" />
 
@@ -282,16 +282,19 @@ export default function SkillDock() {
                 SELECTED WORK
               </span>
 
-              <h3>{selected.featuredProject.title}</h3>
-
-              <p>{selected.featuredProject.type}</p>
+              {selected.featuredProjects.map(project => (
+                <div key={project.video}>
+                  <h3>{project.title}</h3>
+                  <p>{project.type}</p>
+                </div>
+              ))}
 
               <button
                 type="button"
                 className="skill-view-button"
                 onClick={() => goToSkill(selected.slug)}
               >
-                View Commercial
+                View Selected Work
                 <span aria-hidden="true">&#8599;</span>
               </button>
             </>

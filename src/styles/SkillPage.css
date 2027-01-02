@@ -173,3 +173,10 @@
   margin-top: 24px;
   font-size: 13px;
 }
+
+/* Multiple featured portfolio projects */
+.skill-featured-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 40px);
+}

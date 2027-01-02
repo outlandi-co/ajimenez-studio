@@ -74,50 +74,54 @@ export default function SkillPage() {
         {/* SELECTED WORK — TEMPORARILY HIDDEN */}
 
 
-        {skill.featuredProject && (
+        {(skill.featuredProjects?.length ?? 0) > 0 && (
           <section className="skill-page-section">
             <h2>Selected Work</h2>
 
-            <article className="skill-featured-project">
+            <div className="skill-featured-list">
+              {skill.featuredProjects.map(project => (
+                <article
+                  className="skill-featured-project"
+                  key={project.video}
+                >
+                  <video
+                    className="skill-featured-video"
+                    src={project.video}
+                    poster={project.poster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={project.title}
+                  />
 
-              <video
-  className="skill-featured-video"
-  src={skill.featuredProject.video}
-  poster={skill.featuredProject.poster}
-  controls
-  playsInline
-  preload="metadata"
-  aria-label={skill.featuredProject.title}
-/>
+                  <div className="skill-featured-content">
+                    <p className="skill-featured-meta">
+                      {project.type} / {project.year}
+                    </p>
 
-              <div className="skill-featured-content">
+                    <h3>{project.title}</h3>
 
-                <p className="skill-featured-meta">
-                  {skill.featuredProject.type} / {skill.featuredProject.year}
-                </p>
+                    <p>{project.description}</p>
 
-                <h3>{skill.featuredProject.title}</h3>
+                    <div className="skill-featured-specs">
+                      <span>{project.duration}</span>
+                      <span>{project.resolution}</span>
+                      <span>{project.frameRate}</span>
+                    </div>
 
-                <p>{skill.featuredProject.description}</p>
+                    <div className="skill-page-tools">
+                      {project.tools.map(tool => (
+                        <span key={tool}>{tool}</span>
+                      ))}
+                    </div>
 
-                <div className="skill-featured-specs">
-                  <span>{skill.featuredProject.duration}</span>
-                  <span>{skill.featuredProject.resolution}</span>
-                  <span>{skill.featuredProject.frameRate}</span>
-                </div>
-
-                <div className="skill-page-tools">
-                  {skill.featuredProject.tools.map(tool => (
-                    <span key={tool}>{tool}</span>
-                  ))}
-                </div>
-
-                <p className="skill-featured-credit">
-                  {skill.featuredProject.credit}
-                </p>
-
-              </div>
-            </article>
+                    <p className="skill-featured-credit">
+                      {project.credit}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </section>
         )}
 

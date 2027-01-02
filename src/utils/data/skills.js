@@ -1,4 +1,56 @@
 
+const frozavikProject = {
+  "title": "FROZAVIK - Arctic Lingonberry",
+  "type": "Motion Graphics / Concept Commercial",
+  "year": "2026",
+  "video": "/videos/frozavik-commercial.mp4",
+  "poster": "/images/frozavik-poster.png",
+  "description": "A 15-second conceptual beverage commercial inspired by Arctic landscapes and Scandinavian visual design. Featuring product compositing, particle effects, animated condensation, typography, and cinematic sound design.",
+  "duration": "15 seconds",
+  "resolution": "1920 x 1080",
+  "frameRate": "24 fps",
+  "tools": [
+    "AI-Assisted Design",
+    "Adobe Photoshop",
+    "Adobe After Effects",
+    "Adobe Media Encoder",
+    "Particle Playground",
+    "Expressions",
+    "Luma Mattes",
+    "Trim Paths",
+    "Sound Design"
+  ],
+  "credit": "Personal concept project featuring AI-assisted visual and audio assets, compositing, animation, and audio mixing."
+};
+
+const aegisProject = {
+  "title": "AEGIS - Plasma Shield",
+  "type": "3D Visualization / Motion Graphics",
+  "year": "2027",
+  "video": "/videos/aegis-plasma-shield-web.mp4",
+  "description": "An original futuristic defense shield modeled from scratch in Blender and animated in Adobe After Effects. Featuring textured metallic armor, procedural plasma energy, embers, cinematic lighting, camera movement, and reflective glass compositing.",
+  "duration": "15 seconds",
+  "resolution": "1920 x 1080",
+  "frameRate": "24 fps",
+  "tools": [
+    "Blender",
+    "Adobe After Effects",
+    "Adobe Media Encoder",
+    "3D Modeling",
+    "UV Mapping",
+    "PBR Materials",
+    "Texture Baking",
+    "GLB Export",
+    "Advanced 3D",
+    "Particle Effects",
+    "JavaScript Expressions",
+    "Cinematic Lighting",
+    "Compositing",
+    "Sound Design"
+  ],
+  "credit": "Original personal concept project. Custom shield modeling and texturing in Blender, animation and compositing in After Effects, and AI-assisted sound design."
+};
+
 export const skills = [
   {
     slug: "web-design",
@@ -28,7 +80,8 @@ export const skills = [
     description:
       "I explore three-dimensional design, real-time environments, and interactive gameplay systems.",
     tools: ["Blender", "Unreal Engine", "Unity"],
-    projects: ["Unreal Engine Gameplay Systems"]
+    projects: ["Unreal Engine Gameplay Systems"],
+    featuredProjects: [aegisProject]
   },
   {
     slug: "digital",
@@ -49,28 +102,6 @@ export const skills = [
       "I create motion graphics, video edits, and animated visual experiences that communicate ideas through timing and storytelling.",
     tools: ["After Effects", "Premiere Pro", "Motion Graphics"],
     projects: ["Roller Coaster Motion Project"],
-    featuredProject: {
-      "title": "FROZAVIK - Arctic Lingonberry",
-      "type": "Motion Graphics / Concept Commercial",
-      "year": "2026",
-      "video": "/videos/frozavik-commercial.mp4",
-      "poster": "/images/frozavik-poster.png",
-      "description": "A 15-second conceptual beverage commercial inspired by Arctic landscapes and Scandinavian visual design. Featuring product compositing, particle effects, animated condensation, typography, and cinematic sound design.",
-      "duration": "15 seconds",
-      "resolution": "1920 x 1080",
-      "frameRate": "24 fps",
-      "tools": [
-  "AI-Assisted Design",
-  "Adobe Photoshop",
-  "Adobe After Effects",
-  "Adobe Media Encoder",
-  "Particle Playground",
-  "Expressions",
-  "Luma Mattes",
-  "Trim Paths",
-  "Sound Design"
-],
-      "credit": "Personal concept project featuring AI-assisted visual and audio assets, compositing, animation, and audio mixing."
-    }
+    featuredProjects: [frozavikProject, aegisProject]
   }
 ];
